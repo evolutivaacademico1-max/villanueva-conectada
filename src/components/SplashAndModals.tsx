@@ -461,7 +461,7 @@ export const PWAInstallButton: React.FC<{
           fullWidth
             ? 'w-full min-h-[44px] px-4 py-2.5 text-sm'
             : iconOnly
-            ? 'h-9 w-9 min-[1660px]:w-auto min-[1660px]:px-3 min-[1660px]:py-2 text-xs'
+            ? 'h-8 w-8 xl:h-9 xl:w-9 min-[1660px]:w-auto min-[1660px]:px-3 min-[1660px]:py-2 text-xs'
             : compact
             ? 'min-h-[40px] px-3 py-1.5 text-xs'
             : 'min-h-[44px] px-3.5 py-2 text-xs'

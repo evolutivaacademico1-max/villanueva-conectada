@@ -427,11 +427,11 @@ export default function App() {
 
       {/* Top Responsive Header */}
       <header className="sticky top-0 z-30 w-full max-w-full glass-surface border-b border-slate-200/80 dark:border-cyan-500/20">
-        <div className="w-full max-w-[1640px] mx-auto h-14 sm:h-16 px-2.5 sm:px-6 flex items-center justify-between gap-2 md:gap-6">
-          {/* Zone 1: Brand + Official Crest Badge (shrink-0 from md+ with explicit mr-6) */}
-          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink md:shrink-0 md:mr-6">
-            <VillanuevaLogoSVG size={28} animated className="shrink-0" />
-            <span className="font-display text-xs sm:text-sm lg:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate md:overflow-visible md:whitespace-nowrap">
+        <div className="w-full max-w-[1640px] mx-auto h-14 sm:h-16 px-2.5 sm:px-5 xl:px-6 flex items-center justify-between gap-2 md:gap-4 xl:gap-6">
+          {/* Zone 1: Brand + Official Crest Badge (strict shrink-0 from md+ with right margin) */}
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink md:shrink-0 md:mr-3 lg:mr-4 xl:mr-6">
+            <VillanuevaLogoSVG size={26} animated className="shrink-0 xl:w-7 xl:h-7" />
+            <span className="font-display text-xs sm:text-sm xl:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate md:overflow-visible md:whitespace-nowrap">
               Villanueva Conectada
             </span>
             <button
@@ -439,19 +439,19 @@ export default function App() {
               onClick={() => setShowAlliance(true)}
               title="Ver Alianza con Municipalidad de Villa Nueva y MundoVirtual"
               aria-label="Alianza Ciudadana con Municipalidad de Villa Nueva"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-xl p-1 lg:pr-2.5 bg-[#0033CC]/10 dark:bg-cyan-400/10 hover:bg-[#0033CC]/15 transition-colors cursor-pointer shrink-0"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-xl p-1 xl:pr-2.5 bg-[#0033CC]/10 dark:bg-cyan-400/10 hover:bg-[#0033CC]/15 transition-colors cursor-pointer shrink-0"
             >
-              <MuniCrestContainer size="sm" className="h-7 w-7 rounded-lg shrink-0" />
-              <span className="hidden lg:inline text-xs font-semibold text-[#0033CC] dark:text-[#00E5FF] whitespace-nowrap">
+              <MuniCrestContainer size="sm" className="h-6 w-6 xl:h-7 xl:w-7 rounded-lg shrink-0" />
+              <span className="hidden xl:inline text-xs font-semibold text-[#0033CC] dark:text-[#00E5FF] whitespace-nowrap">
                 Alianza Muni
               </span>
             </button>
           </div>
 
-          {/* Zone 2: Wide Desktop Single-Row Navigation (>= 1440px, no absolute elements) */}
+          {/* Zone 2: Desktop Single-Row Navigation (>= 1024px ONLY, hidden below lg) */}
           {currentUser && (
             <nav
-              className="hidden min-[1440px]:flex items-center gap-6 shrink-0"
+              className="hidden lg:flex items-center gap-2.5 xl:gap-5 shrink-0"
               aria-label="Navegación principal"
             >
               {TABS.map((t) => {
@@ -461,7 +461,7 @@ export default function App() {
                     key={t.id}
                     type="button"
                     onClick={() => handleTabChange(t.id)}
-                    className={`inline-flex items-center h-16 border-b-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`inline-flex items-center h-16 border-b-2 text-xs xl:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
                         ? 'border-[#0055FF] dark:border-[#00E5FF] text-[#0055FF] dark:text-[#00E5FF]'
                         : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -475,7 +475,7 @@ export default function App() {
           )}
 
           {/* Zone 3: Sponsor + Points + Responsive Utility Actions */}
-          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 xl:gap-1.5 shrink-0">
             {/* Official Sponsor Button: MundoVirtual */}
             <a
               href={MUNDO_VIRTUAL_URL}
@@ -483,13 +483,13 @@ export default function App() {
               rel="noopener noreferrer"
               onClick={handleOpenSponsor}
               title="Visitar tienda oficial del patrocinador MundoVirtual"
-              className="inline-flex items-center gap-1 sm:gap-1.5 rounded-xl border border-cyan-400/60 dark:border-[#00E5FF]/55 bg-cyan-50/80 dark:bg-slate-900/85 px-2 sm:px-2.5 h-9 shadow-[0_0_12px_rgba(0,229,255,0.2)] hover:shadow-[0_0_16px_rgba(0,229,255,0.34)] transition-all whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 xl:gap-1.5 rounded-xl border border-cyan-400/60 dark:border-[#00E5FF]/55 bg-cyan-50/80 dark:bg-slate-900/85 px-2 xl:px-2.5 h-8 xl:h-9 shadow-[0_0_12px_rgba(0,229,255,0.2)] hover:shadow-[0_0_16px_rgba(0,229,255,0.34)] transition-all whitespace-nowrap shrink-0"
             >
               <Cpu className="h-3.5 w-3.5 text-[#0055FF] dark:text-[#00E5FF] shrink-0" />
-              <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-white">
+              <span className="text-[11px] xl:text-xs font-bold text-slate-900 dark:text-white">
                 MundoVirtual
               </span>
-              <span className="hidden min-[380px]:inline rounded-md bg-[#0055FF]/10 dark:bg-[#00E5FF]/15 border border-cyan-500/35 px-1 sm:px-1.5 py-0.5 text-[9px] sm:text-[10px] font-semibold text-[#0055FF] dark:text-[#00E5FF]">
+              <span className="hidden min-[380px]:inline rounded-md bg-[#0055FF]/10 dark:bg-[#00E5FF]/15 border border-cyan-500/35 px-1 xl:px-1.5 py-0.5 text-[9px] xl:text-[10px] font-semibold text-[#0055FF] dark:text-[#00E5FF]">
                 Patrocinador
               </span>
             </a>
@@ -500,7 +500,7 @@ export default function App() {
                 onClick={() => handleTabChange('eco')}
                 title="Billetera Puntos Resuelve"
                 aria-label="Ir a Billetera Puntos Resuelve"
-                className="inline-flex items-center gap-1 rounded-xl bg-[#0055FF]/10 dark:bg-cyan-400/15 px-2 sm:px-2.5 text-xs font-bold text-[#0055FF] dark:text-[#00E5FF] h-9 whitespace-nowrap cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1 rounded-xl bg-[#0055FF]/10 dark:bg-cyan-400/15 px-2 xl:px-2.5 text-[11px] xl:text-xs font-bold text-[#0055FF] dark:text-[#00E5FF] h-8 xl:h-9 whitespace-nowrap cursor-pointer shrink-0"
               >
                 <Award className="h-3.5 w-3.5 shrink-0" />
                 <AnimatedCounter value={currentUser.points} />
@@ -508,8 +508,8 @@ export default function App() {
               </button>
             )}
 
-            {/* Medium & Desktop Actions (>= 768px) */}
-            <div className="hidden md:flex items-center gap-1.5 shrink-0">
+            {/* Tablet & Desktop Utility Actions (>= 768px) */}
+            <div className="hidden md:flex items-center gap-1 xl:gap-1.5 shrink-0">
               {currentUser && (
                 <>
                   <button
@@ -517,7 +517,7 @@ export default function App() {
                     onClick={() => setShowProfileModal(true)}
                     title="Mi Perfil Vecinal"
                     aria-label="Editar perfil vecinal"
-                    className="h-9 w-9 min-[1660px]:w-auto min-[1660px]:px-2.5 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-left cursor-pointer shrink-0"
+                    className="h-8 w-8 xl:h-9 xl:w-9 min-[1660px]:w-auto min-[1660px]:px-2.5 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-left cursor-pointer shrink-0"
                   >
                     <User className="h-4 w-4 text-[#0055FF] dark:text-[#00E5FF] shrink-0" />
                     <span className="hidden min-[1660px]:block leading-tight">
@@ -535,7 +535,7 @@ export default function App() {
                     onClick={() => setShowQR(true)}
                     title="QR Vecinal"
                     aria-label="Comparte con tu Vecino (Código QR)"
-                    className="h-9 w-9 min-[1660px]:w-auto min-[1660px]:px-2.5 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
+                    className="h-8 w-8 xl:h-9 xl:w-9 min-[1660px]:w-auto min-[1660px]:px-2.5 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
                   >
                     <QrCode className="h-4 w-4 text-[#0055FF] dark:text-[#00E5FF] shrink-0" />
                     <span className="hidden min-[1660px]:inline">QR Vecinal</span>
@@ -551,7 +551,7 @@ export default function App() {
                   onClick={handleLogout}
                   title="Cerrar Sesión"
                   aria-label="Cerrar Sesión"
-                  className="h-9 w-9 min-[1660px]:w-auto min-[1660px]:px-2.5 inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-200 dark:border-red-500/30 bg-red-50/80 dark:bg-red-950/35 hover:bg-red-100 dark:hover:bg-red-950/60 text-xs font-semibold text-red-700 dark:text-red-300 whitespace-nowrap cursor-pointer shrink-0"
+                  className="h-8 w-8 xl:h-9 xl:w-9 min-[1660px]:w-auto min-[1660px]:px-2.5 inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-200 dark:border-red-500/30 bg-red-50/80 dark:bg-red-950/35 hover:bg-red-100 dark:hover:bg-red-950/60 text-xs font-semibold text-red-700 dark:text-red-300 whitespace-nowrap cursor-pointer shrink-0"
                 >
                   <LogOut className="h-4 w-4 shrink-0" />
                   <span className="hidden min-[1660px]:inline">Salir</span>
@@ -563,7 +563,7 @@ export default function App() {
                 onClick={toggleTheme}
                 title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
                 aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-                className="h-9 w-9 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+                className="h-8 w-8 xl:h-9 xl:w-9 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer shrink-0"
               >
                 {theme === 'dark' ? (
                   <Sun className="h-4 w-4 text-amber-400" />
@@ -593,11 +593,11 @@ export default function App() {
           </div>
         </div>
 
-        {/* Clean Two-Level Secondary Navigation Bar (768px–1439px) */}
+        {/* Tablet Secondary Navigation Bar (768px–1023px ONLY, strictly hidden >= lg) */}
         {currentUser && (
           <nav
-            className="hidden md:flex min-[1440px]:hidden items-center justify-center gap-6 lg:gap-8 px-4 h-11 border-t border-slate-200/70 dark:border-cyan-500/15 bg-white/45 dark:bg-slate-950/35"
-            aria-label="Navegación principal secundaria"
+            className="hidden md:flex lg:hidden items-center justify-center gap-6 px-4 h-11 border-t border-slate-200/70 dark:border-cyan-500/15 bg-white/45 dark:bg-slate-950/35"
+            aria-label="Navegación tablet"
           >
             {TABS.map((t) => {
               const Icon = t.icon;
@@ -607,7 +607,7 @@ export default function App() {
                   key={t.id}
                   type="button"
                   onClick={() => handleTabChange(t.id)}
-                  className={`inline-flex items-center gap-1.5 h-full border-b-2 text-xs lg:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 h-full border-b-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'border-[#0055FF] dark:border-[#00E5FF] text-[#0055FF] dark:text-[#00E5FF]'
                       : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
