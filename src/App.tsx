@@ -427,11 +427,11 @@ export default function App() {
 
       {/* Top Responsive Header */}
       <header className="sticky top-0 z-30 w-full max-w-full glass-surface border-b border-slate-200/80 dark:border-cyan-500/20">
-        <div className="w-full max-w-[1640px] mx-auto h-14 sm:h-16 px-2.5 sm:px-5 xl:px-6 flex items-center justify-between gap-2 md:gap-4 xl:gap-6">
+        <div className="w-full max-w-[1640px] mx-auto h-14 sm:h-16 px-2.5 sm:px-4 2xl:px-6 flex items-center justify-between gap-2 lg:gap-3 xl:gap-5">
           {/* Zone 1: Brand + Official Crest Badge (strict shrink-0 from md+ with right margin) */}
-          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink md:shrink-0 md:mr-3 lg:mr-4 xl:mr-6">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink md:shrink-0 md:mr-2 xl:mr-3">
             <VillanuevaLogoSVG size={26} animated className="shrink-0 xl:w-7 xl:h-7" />
-            <span className="font-display text-xs sm:text-sm xl:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate md:overflow-visible md:whitespace-nowrap">
+            <span className="font-display text-xs sm:text-[13px] xl:text-sm 2xl:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate md:overflow-visible md:whitespace-nowrap">
               Villanueva Conectada
             </span>
             <button
@@ -439,10 +439,10 @@ export default function App() {
               onClick={() => setShowAlliance(true)}
               title="Ver Alianza con Municipalidad de Villa Nueva y MundoVirtual"
               aria-label="Alianza Ciudadana con Municipalidad de Villa Nueva"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-xl p-1 xl:pr-2.5 bg-[#0033CC]/10 dark:bg-cyan-400/10 hover:bg-[#0033CC]/15 transition-colors cursor-pointer shrink-0"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-xl p-1 2xl:pr-2.5 bg-[#0033CC]/10 dark:bg-cyan-400/10 hover:bg-[#0033CC]/15 transition-colors cursor-pointer shrink-0"
             >
               <MuniCrestContainer size="sm" className="h-6 w-6 xl:h-7 xl:w-7 rounded-lg shrink-0" />
-              <span className="hidden xl:inline text-xs font-semibold text-[#0033CC] dark:text-[#00E5FF] whitespace-nowrap">
+              <span className="hidden 2xl:inline text-xs font-semibold text-[#0033CC] dark:text-[#00E5FF] whitespace-nowrap">
                 Alianza Muni
               </span>
             </button>
@@ -474,8 +474,8 @@ export default function App() {
             </nav>
           )}
 
-          {/* Zone 3: Sponsor + Points + Responsive Utility Actions */}
-          <div className="flex items-center gap-1 xl:gap-1.5 shrink-0">
+          {/* Zone 3: Sponsor + Points + Compact Square Utility Actions (< 1536px) */}
+          <div className="flex items-center gap-1.5 shrink-0">
             {/* Official Sponsor Button: MundoVirtual */}
             <a
               href={MUNDO_VIRTUAL_URL}
@@ -483,7 +483,7 @@ export default function App() {
               rel="noopener noreferrer"
               onClick={handleOpenSponsor}
               title="Visitar tienda oficial del patrocinador MundoVirtual"
-              className="inline-flex items-center gap-1 xl:gap-1.5 rounded-xl border border-cyan-400/60 dark:border-[#00E5FF]/55 bg-cyan-50/80 dark:bg-slate-900/85 px-2 xl:px-2.5 h-8 xl:h-9 shadow-[0_0_12px_rgba(0,229,255,0.2)] hover:shadow-[0_0_16px_rgba(0,229,255,0.34)] transition-all whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 xl:gap-1.5 rounded-xl border border-cyan-400/60 dark:border-[#00E5FF]/55 bg-cyan-50/80 dark:bg-slate-900/85 px-1.5 xl:px-2.5 py-1.5 shadow-[0_0_12px_rgba(0,229,255,0.2)] hover:shadow-[0_0_16px_rgba(0,229,255,0.34)] transition-all whitespace-nowrap shrink-0"
             >
               <Cpu className="h-3.5 w-3.5 text-[#0055FF] dark:text-[#00E5FF] shrink-0" />
               <span className="text-[11px] xl:text-xs font-bold text-slate-900 dark:text-white">
@@ -500,33 +500,28 @@ export default function App() {
                 onClick={() => handleTabChange('eco')}
                 title="Billetera Puntos Resuelve"
                 aria-label="Ir a Billetera Puntos Resuelve"
-                className="inline-flex items-center gap-1 rounded-xl bg-[#0055FF]/10 dark:bg-cyan-400/15 px-2 xl:px-2.5 text-[11px] xl:text-xs font-bold text-[#0055FF] dark:text-[#00E5FF] h-8 xl:h-9 whitespace-nowrap cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1 rounded-xl bg-[#0055FF]/10 dark:bg-cyan-400/15 px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs font-bold text-[#0055FF] dark:text-[#00E5FF] whitespace-nowrap cursor-pointer shrink-0"
               >
                 <Award className="h-3.5 w-3.5 shrink-0" />
                 <AnimatedCounter value={currentUser.points} />
-                <span className="hidden sm:inline">pts</span>
+                <span className="hidden sm:inline lg:hidden xl:inline">pts</span>
               </button>
             )}
 
             {/* Tablet & Desktop Utility Actions (>= 768px) */}
-            <div className="hidden md:flex items-center gap-1 xl:gap-1.5 shrink-0">
+            <div className="hidden md:flex items-center gap-1.5 shrink-0">
               {currentUser && (
                 <>
                   <button
                     type="button"
                     onClick={() => setShowProfileModal(true)}
-                    title="Mi Perfil Vecinal"
+                    title={`${currentUser.name} · ${currentUser.zone}`}
                     aria-label="Editar perfil vecinal"
-                    className="h-8 w-8 xl:h-9 xl:w-9 min-[1660px]:w-auto min-[1660px]:px-2.5 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-left cursor-pointer shrink-0"
+                    className="p-2 2xl:px-2.5 2xl:py-1.5 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-left cursor-pointer shrink-0"
                   >
                     <User className="h-4 w-4 text-[#0055FF] dark:text-[#00E5FF] shrink-0" />
-                    <span className="hidden min-[1660px]:block leading-tight">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white max-w-[100px] truncate">
-                        {currentUser.name}
-                      </span>
-                      <span className="block text-[10px] text-slate-500 dark:text-slate-400 max-w-[100px] truncate">
-                        {currentUser.zone}
-                      </span>
+                    <span className="hidden 2xl:inline text-xs font-bold text-slate-900 dark:text-white max-w-[130px] truncate">
+                      {currentUser.name} · {currentUser.zone}
                     </span>
                   </button>
 
@@ -535,10 +530,10 @@ export default function App() {
                     onClick={() => setShowQR(true)}
                     title="QR Vecinal"
                     aria-label="Comparte con tu Vecino (Código QR)"
-                    className="h-8 w-8 xl:h-9 xl:w-9 min-[1660px]:w-auto min-[1660px]:px-2.5 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
+                    className="p-2 2xl:px-2.5 2xl:py-2 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
                   >
                     <QrCode className="h-4 w-4 text-[#0055FF] dark:text-[#00E5FF] shrink-0" />
-                    <span className="hidden min-[1660px]:inline">QR Vecinal</span>
+                    <span className="hidden 2xl:inline">QR Vecinal</span>
                   </button>
                 </>
               )}
@@ -551,10 +546,10 @@ export default function App() {
                   onClick={handleLogout}
                   title="Cerrar Sesión"
                   aria-label="Cerrar Sesión"
-                  className="h-8 w-8 xl:h-9 xl:w-9 min-[1660px]:w-auto min-[1660px]:px-2.5 inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-200 dark:border-red-500/30 bg-red-50/80 dark:bg-red-950/35 hover:bg-red-100 dark:hover:bg-red-950/60 text-xs font-semibold text-red-700 dark:text-red-300 whitespace-nowrap cursor-pointer shrink-0"
+                  className="p-2 2xl:px-2.5 2xl:py-2 inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-200 dark:border-red-500/30 bg-red-50/80 dark:bg-red-950/35 hover:bg-red-100 dark:hover:bg-red-950/60 text-xs font-semibold text-red-700 dark:text-red-300 whitespace-nowrap cursor-pointer shrink-0"
                 >
                   <LogOut className="h-4 w-4 shrink-0" />
-                  <span className="hidden min-[1660px]:inline">Salir</span>
+                  <span className="hidden 2xl:inline">Salir</span>
                 </button>
               )}
 
@@ -563,7 +558,7 @@ export default function App() {
                 onClick={toggleTheme}
                 title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
                 aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-                className="h-8 w-8 xl:h-9 xl:w-9 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+                className="p-2 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer shrink-0"
               >
                 {theme === 'dark' ? (
                   <Sun className="h-4 w-4 text-amber-400" />
