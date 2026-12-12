@@ -1,0 +1,6 @@
+{
+  "name": "Villanueva Conectada",
+  "description": "Plataforma ciudadana PWA de Villa Nueva, Guatemala: reportes urbanos, mercado local, ayuda mutua y reciclaje en alianza con la Municipalidad de Villa Nueva.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
